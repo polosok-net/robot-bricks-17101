@@ -1,0 +1,196 @@
+/* Sounds: sixteen pictures in two rows, and the recordings below. */
+.sounds {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.sounds-grid {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template: repeat(2, minmax(150px, 190px)) / repeat(8, minmax(0, 1fr));
+  align-content: center;
+  gap: 18px 14px;
+}
+.sounds-grid .rb-picture-card {
+  padding: 8px 8px 4px;
+}
+.sounds-grid .rb-picture svg {
+  width: 62px;
+  height: 62px;
+}
+.sounds-grid .rb-caption {
+  padding: 6px 0;
+  justify-content: center;
+  font-size: var(--fs-m);
+  text-align: center;
+  line-height: 1.2;
+}
+/* The sound that is playing. */
+.sounds-grid .is-active,
+.sounds-list li.is-active {
+  outline: 4px solid var(--text);
+  outline-offset: 2px;
+}
+
+.sounds-mine {
+  flex: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+.sounds-record {
+  flex: none;
+  flex-direction: column;
+  gap: 14px;
+  width: 200px;
+  min-height: 190px;
+  border-radius: var(--r-l);
+  font-size: var(--fs-l);
+}
+.sounds-record.sounds-record svg {
+  width: 84px;
+  height: 84px;
+}
+.sounds-list {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sounds-list h2,
+.sounds-list p {
+  margin: 0;
+}
+.sounds-list p {
+  font-size: var(--fs-m);
+}
+.sounds-note.sounds-note {
+  margin-top: auto;
+  color: var(--text-soft);
+}
+.sounds-problem {
+  padding: 10px 16px;
+  border-radius: var(--r-s);
+  background: var(--pic-pink);
+}
+.sounds-list ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sounds-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px 16px;
+  border-radius: var(--r-m);
+  background: var(--mat);
+}
+/* On the grey row a plain button is white again. */
+.sounds-list li .rb-btn.is-plain {
+  background: var(--card);
+}
+.sounds-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-m);
+  text-align: left;
+}
+.sounds-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sounds-name svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--text-soft);
+}
+
+@media (max-width: 1000px) {
+  .sounds-grid .rb-caption {
+    font-size: var(--fs-s);
+  }
+  .sounds-list ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .sounds {
+    gap: 12px;
+  }
+  .sounds-grid {
+    grid-template-rows: repeat(2, minmax(80px, 1fr));
+    align-content: stretch;
+    gap: 10px 8px;
+  }
+  .sounds-grid .rb-picture-card {
+    padding: 5px 5px 2px;
+  }
+  .sounds-grid .rb-picture svg {
+    width: 38px;
+    height: 38px;
+  }
+  .sounds-grid .rb-caption {
+    min-height: 0;
+    padding: 2px 0 3px;
+    font-size: var(--fs-xs);
+  }
+  .sounds-mine {
+    gap: 12px;
+    padding: 10px 10px 12px;
+    border-radius: var(--r-m);
+  }
+  .sounds-record {
+    flex-direction: row;
+    gap: 10px;
+    width: 148px;
+    min-height: 60px;
+    border-radius: var(--r-m);
+    font-size: var(--fs-l);
+  }
+  .sounds-record.sounds-record svg {
+    width: 30px;
+    height: 30px;
+  }
+  .sounds-list {
+    gap: 8px;
+  }
+  .sounds-list h2 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .sounds-list p {
+    font-size: var(--fs-s);
+  }
+  .sounds-list ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .sounds-list li {
+    gap: 8px;
+    padding: 6px 8px 10px;
+    border-radius: var(--r-s);
+  }
+  .stamp {
+    width: 42px;
+    height: 42px;
+  }
+  .sounds-name {
+    font-size: var(--fs-s);
+  }
+}

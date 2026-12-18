@@ -1,0 +1,368 @@
+/* My hub: four parts around the hub, the light and the tilt below, and "More". */
+.hub-parts {
+  display: grid;
+  grid-template: repeat(2, minmax(150px, 1fr)) / minmax(0, 330fr) minmax(0, 440fr) minmax(0, 330fr);
+  gap: 44px 0;
+}
+.hub-part {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 16px 18px;
+}
+.is-A {
+  grid-area: 1 / 1;
+}
+.is-B {
+  grid-area: 2 / 1;
+}
+.is-C {
+  grid-area: 1 / 3;
+}
+.is-D {
+  grid-area: 2 / 3;
+}
+.hub-part-title.hub-part-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.hub-part-title svg,
+.hub-light h2 svg,
+.hub-tilt h2 svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.hub-port {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-s);
+  background: var(--text);
+  color: var(--card);
+}
+.hub-turning {
+  display: grid;
+}
+.hub-part-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hub-part-row .rb-hold {
+  flex: 1;
+  min-height: calc(var(--tap) + 6px);
+}
+.hub-sees {
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* The wires run from the cards to the hub, however wide the middle is. */
+.hub-middle {
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.hub-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.hub-middle .rb-pic {
+  position: relative;
+  width: 84%;
+  height: auto;
+  max-width: 400px;
+  margin-top: 8%;
+}
+
+.hub-bottom {
+  display: flex;
+  gap: 30px;
+  margin-top: 44px;
+}
+.hub-light {
+  flex: 690;
+  min-width: 0;
+}
+.hub-tilt {
+  flex: 380;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hub-tilt > div:first-child {
+  flex: 1;
+}
+.hub-light h2,
+.hub-tilt h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hub-light p,
+.hub-tilt p,
+.hub-more p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+}
+.hub-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hub-light .hub-colors {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.hub-light .rb-color {
+  width: 76px;
+  height: 76px;
+}
+.hub-tilt-view {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  border: 4px solid var(--text);
+  border-radius: 50%;
+  background: var(--pic-blue);
+  overflow: hidden;
+}
+.hub-tilt-view > div {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 44px;
+  border: 4px solid var(--text);
+  border-radius: var(--r-s);
+  background: var(--card);
+}
+.hub-tilt-view span {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: var(--go);
+}
+
+/* --- more --------------------------------------------------------------------------- */
+.hub-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+  scroll-margin-top: 6px;
+}
+.hub-more .rb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.hub-more h2 {
+  margin: 0;
+}
+.hub-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 12px;
+}
+.hub-buttons .rb-btn {
+  padding: 0 16px;
+}
+.hub-buttons .rb-hold,
+.hub-more .hub-buttons .rb-btn:not(.rb-color) {
+  flex: 1 0 auto;
+}
+.hub-turn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: var(--fs-l);
+  font-variant-numeric: tabular-nums;
+}
+.hub-dial {
+  flex: none;
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border: 5px solid var(--text);
+  border-radius: 50%;
+  background: var(--pic-pink);
+}
+.hub-dial > span {
+  position: absolute;
+  left: calc(50% - 3px);
+  top: 4px;
+  width: 6px;
+  height: 23px;
+  border-radius: 3px;
+  background: var(--text);
+  transform-origin: 50% 100%;
+}
+
+.sim-panel {
+  margin-top: 30px;
+  border: 3px dashed var(--card-edge);
+  box-shadow: none;
+}
+.sim-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  align-items: center;
+  gap: 16px 30px;
+}
+
+@media (max-width: 900px) {
+  .hub-light .rb-color {
+    flex: 0 1 76px;
+    width: auto;
+    min-width: var(--tap);
+    height: 64px;
+  }
+  .hub-bottom {
+    gap: 16px;
+  }
+  .hub-tilt-view {
+    width: 124px;
+    height: 124px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .hub-parts {
+    grid-template: repeat(2, 76px) / 226fr 300fr 226fr;
+    gap: 12px 0;
+  }
+  .hub-part {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    border-radius: var(--r-m);
+  }
+  .hub-part-title.hub-part-title {
+    gap: 8px;
+    font-size: var(--fs-m);
+  }
+  .hub-port {
+    width: 34px;
+    height: 34px;
+  }
+  .hub-part-title svg,
+  .hub-light h2 svg,
+  .hub-tilt h2 svg {
+    width: 30px;
+    height: 30px;
+  }
+  /* With something beside it, the picture says it; alone, the word stays. */
+  .hub-part-title:not(:only-child) .hub-part-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .hub-part-row {
+    flex: 1;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .hub-part-row .rb-hold {
+    flex: 0 1 60px;
+    min-height: calc(var(--tap) + 4px);
+    padding: 0;
+  }
+  .hub-sees {
+    justify-content: flex-start;
+    font-size: var(--fs-s);
+  }
+  .hub-wires {
+    stroke-width: 6;
+  }
+  .hub-middle .rb-pic {
+    margin-top: 0;
+  }
+  .hub-bottom {
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .hub-light {
+    flex: 492;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px 12px;
+    border-radius: var(--r-m);
+  }
+  .hub-light h2,
+  .hub-tilt h2 {
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    font-size: var(--fs-s);
+  }
+  .hub-light p,
+  .hub-tilt p {
+    display: none;
+  }
+  .hub-light .hub-colors {
+    flex: 1;
+    gap: 8px;
+    margin: 0;
+  }
+  .hub-light .rb-color {
+    flex: 0 1 60px;
+    height: 54px;
+  }
+  .hub-tilt {
+    flex: 240;
+    padding: 10px 14px 12px;
+    border-radius: var(--r-m);
+  }
+  .hub-tilt-view {
+    width: 130px;
+    height: 62px;
+    border: 0;
+    border-radius: var(--r-s);
+  }
+  .hub-tilt-view > div {
+    width: 66px;
+    height: 30px;
+    border-width: 3px;
+    border-radius: 10px;
+  }
+  .hub-tilt-view span {
+    width: 12px;
+    height: 12px;
+    border-width: 2px;
+  }
+  .hub-more {
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .sim-panel {
+    margin-top: 16px;
+  }
+}

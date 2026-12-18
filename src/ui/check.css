@@ -1,0 +1,196 @@
+/* The grown-up check: the child's side on the left, the grown-up's on the right. It lies over the
+   screen and leaves the trademark line below it free. */
+.app.is-checking > main,
+.app.is-checking > .gc {
+  grid-area: 1 / 1;
+}
+.app.is-checking > footer {
+  grid-area: 2 / 1;
+}
+.rb-dialog-back.gc {
+  position: relative;
+  /* The shade reaches the edges of the screen, the dialog stays inside the safe area. */
+  margin: calc(-1 * env(safe-area-inset-top)) calc(-1 * env(safe-area-inset-right)) 0
+    calc(-1 * env(safe-area-inset-left));
+  padding-bottom: 16px;
+  min-height: 0;
+}
+.gc .rb-dialog {
+  display: grid;
+  grid-template:
+    'picture grown' auto
+    'title grown' auto
+    'ask grown' auto
+    'back grown' 1fr / minmax(0, 380fr) minmax(0, 524fr);
+  gap: 16px 32px;
+  width: min(1000px, 100%);
+  min-height: min(540px, 100%);
+  padding: 32px;
+}
+.gc .gc-picture {
+  grid-area: picture;
+  position: relative;
+  height: 220px;
+  padding: 25px;
+  border-radius: var(--r-m);
+}
+/* There is room beside every model here. */
+.gc-picture .rb-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+.gc .rb-dialog h2 {
+  grid-area: title;
+  margin: 0;
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+.gc-ask {
+  grid-area: ask;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.gc-ask span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mat);
+}
+.gc-ask svg {
+  width: 28px;
+  height: 28px;
+}
+.gc .gc-back {
+  grid-area: back;
+  align-self: end;
+}
+.gc-grown {
+  grid-area: grown;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px;
+  border-radius: var(--r-m);
+  background: var(--pic-cream);
+  font-size: var(--fs-m);
+  line-height: 1.4;
+}
+.gc-grown h3,
+.gc-grown p {
+  margin: 0;
+}
+.gc-grown h3 {
+  font-size: var(--fs-l);
+  line-height: 1.25;
+}
+.gc-grown p {
+  color: var(--text-soft);
+}
+.gc-grown .gc-wrong {
+  margin-top: auto;
+  color: var(--text);
+  font-weight: 700;
+}
+.gc-grown label {
+  font-weight: 700;
+}
+.gc-answer {
+  display: flex;
+  gap: 12px;
+}
+.gc-answer .rb-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+}
+.gc-answer .rb-input::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+.gc-grown .gc-remember {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap);
+  font-weight: 400;
+  cursor: pointer;
+}
+.gc-remember input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--text);
+}
+
+/* Less room beside the model: the label goes above it. */
+@media (max-width: 900px) and (min-height: 521px) {
+  .gc .gc-picture {
+    padding-top: 48px;
+    padding-bottom: 12px;
+  }
+}
+/* A narrow window: one under the other. */
+@media (max-width: 700px) {
+  .gc .rb-dialog {
+    grid-template: 'picture' 'title' 'ask' 'back' 'grown' / minmax(0, 1fr);
+    padding: 20px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .rb-dialog-back.gc {
+    padding-top: max(10px, env(safe-area-inset-top));
+    padding-bottom: 12px;
+  }
+  .gc .rb-dialog {
+    grid-template-columns: minmax(0, 250fr) minmax(0, 450fr);
+    gap: 10px 16px;
+    width: min(748px, 100%);
+    min-height: 100%;
+    padding: 14px 16px;
+  }
+  .gc .gc-picture {
+    height: 118px;
+    padding: 11px;
+  }
+  .gc-picture .rb-tag {
+    top: 8px;
+    left: 8px;
+  }
+  .gc .rb-dialog h2 {
+    font-size: var(--fs-l);
+  }
+  .gc-ask {
+    gap: 10px;
+    font-size: var(--fs-m);
+  }
+  .gc-ask span {
+    width: 36px;
+    height: 36px;
+  }
+  .gc-ask svg {
+    width: 22px;
+    height: 22px;
+  }
+  .gc-grown {
+    gap: 6px;
+    padding: 12px 16px;
+    font-size: var(--fs-s);
+    line-height: 1.35;
+  }
+  .gc-grown h3 {
+    font-size: var(--fs-l);
+  }
+}

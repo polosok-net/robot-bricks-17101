@@ -1,0 +1,220 @@
+/* Connect and the wrong-browser screen. */
+.connect-cards {
+  flex: 1;
+  min-height: 0;
+  max-height: 520px;
+  display: grid;
+  grid-template: minmax(0, 1fr) / 1.5fr 1.5fr 1fr;
+  gap: 30px;
+}
+.connect-cards .rb-caption {
+  justify-content: flex-start;
+  text-align: left;
+}
+.connect-cards .is-wide {
+  grid-column: span 2;
+}
+.connect-cards .is-wide .rb-caption {
+  justify-content: center;
+  text-align: center;
+}
+.connect-cards .rb-picture svg {
+  max-width: 340px;
+  max-height: 280px;
+}
+
+/* The one big green button. */
+.connect-go {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-width: 0;
+  padding: 12px;
+  border-radius: var(--r-l);
+  background: var(--go);
+  color: var(--on-tone);
+  box-shadow: 0 calc(var(--edge) * 2) 0 var(--go-edge);
+}
+.connect-go:active:not(.is-busy) {
+  transform: translateY(var(--edge));
+  box-shadow: 0 var(--edge) 0 var(--go-edge);
+}
+.connect-go .rb-caption {
+  min-height: 0;
+  font-size: var(--fs-xl);
+}
+.connect-go .rb-number {
+  background: var(--on-tone);
+  font-size: var(--fs-l);
+}
+.connect-waves {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  width: min(160px, 60%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--card);
+}
+.connect-waves svg {
+  width: 62%;
+  height: 62%;
+}
+.connect-go.is-busy {
+  cursor: default;
+}
+.connect-go.is-busy .connect-waves {
+  animation: looking 1.2s ease-in-out infinite alternate;
+}
+@keyframes looking {
+  from {
+    transform: scale(0.86);
+  }
+}
+
+.connect-row {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px 24px;
+  min-height: calc(var(--tap) + 12px);
+  margin-block: auto;
+}
+.connect-hint {
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+}
+
+/* --- wrong browser --------------------------------------------------------------- */
+.browser-why {
+  margin: -14px 0 0;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+  text-align: center;
+}
+.browser-steps {
+  flex: 1;
+  min-height: 0;
+  max-height: 500px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+.browser-step {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+.browser-step h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.browser-step p {
+  flex: none;
+  min-height: 2.8em; /* two lines, so the pictures are the same height */
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+}
+.browser-picture {
+  flex: 1 1 170px;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-s);
+}
+.browser-picture > span {
+  display: grid;
+  place-items: center;
+  height: min(116px, 80%);
+  aspect-ratio: 1;
+  border-radius: var(--r-l);
+  background: var(--card);
+}
+.browser-picture svg {
+  width: 60%;
+  height: 60%;
+}
+/* The page turns selection off; the address can be picked and copied by hand. */
+.browser-address {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--tap) + 4px);
+  padding: 4px 10px;
+  border: 3px dashed var(--text-soft);
+  border-radius: var(--r-m);
+  font-size: var(--fs-s);
+  text-align: center;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+  -webkit-touch-callout: default;
+}
+
+@media (max-width: 900px) {
+  .connect-cards {
+    gap: 18px;
+  }
+  .browser-steps {
+    gap: 16px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .connect-cards {
+    gap: 14px;
+    grid-template-columns: 1fr 1fr 1.05fr;
+  }
+  .connect-cards .rb-caption {
+    gap: 8px;
+  }
+  .connect-go {
+    gap: 10px;
+    border-radius: var(--r-m);
+    box-shadow: 0 calc(var(--edge) + 1px) 0 var(--go-edge);
+  }
+  .connect-waves {
+    width: auto;
+    height: 50%;
+  }
+  .connect-row {
+    gap: 14px;
+    min-height: var(--tap);
+    margin-block: 0;
+  }
+  /* More buttons in the row: they need the room. */
+  .connect-hint.may-go {
+    display: none;
+  }
+  .browser-why {
+    margin: -6px 0 0;
+    font-size: var(--fs-s);
+    text-align: left;
+  }
+  .browser-steps {
+    gap: 14px;
+  }
+  .browser-step {
+    gap: 8px;
+    padding: 14px;
+  }
+  .browser-step h2 {
+    gap: 10px;
+  }
+  .browser-step p {
+    flex: 1;
+    min-height: 0;
+    font-size: var(--fs-s);
+  }
+  .browser-picture {
+    display: none;
+  }
+}

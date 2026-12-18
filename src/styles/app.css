@@ -1,0 +1,368 @@
+/* Robot Bricks: own palette and layout. Touch-first: big targets, high contrast. */
+@font-face {
+  font-family: 'Andika';
+  src: url('/fonts/andika-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Andika';
+  src: url('/fonts/andika-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- the Workshop table: a pale bench, white cards, dark ink --------------- */
+:root {
+  --mat: #dfe9ee;
+  --mat-dot: #cfdbe3;
+  --card: #ffffff;
+  --card-edge: #b4c4d2;
+  --text: #1c3154;
+  --text-soft: #47597a;
+  --on-tone: #13203a; /* ink on green, red and yellow */
+  --go: #4cd97b;
+  --go-edge: #2a9350;
+  --stop: #ff4d6d;
+  --stop-edge: #a83247;
+  --look: #ffc93c;
+  --look-edge: #c79a2a;
+  --next-card: #ffd769;
+  --testing: #ffb02e; /* a model that is still being tested */
+  --note-edge: #e6c36a; /* under a pale yellow note */
+  --coffee: #ffdd00;
+  --coffee-edge: #c2a300;
+  --star: #e09b00;
+  --ink-edge: #0d1a30;
+  --good: #1f8f4b; /* battery fill, small ticks */
+  --shade: rgb(19 32 58 / 0.55); /* behind a dialog */
+  /* behind drawings */
+  --pic-blue: #bfe3ff;
+  --pic-yellow: #ffe39a;
+  --pic-green: #d3f2c0;
+  --pic-pink: #ffd0c8;
+  --pic-lilac: #e3d4ff;
+  --pic-cream: #fff3cf; /* on the yellow card */
+  --still: rgb(28 49 84 / 0.25); /* what is still to do, in a row of steps */
+  /* inside drawings */
+  --draw-body: #f4f7fa;
+  --draw-side: #c5d2dc;
+  --draw-port: #8fa3b5;
+  --draw-screen: #2b4570;
+  --draw-lamp: #1fae58;
+  --draw-cross: #c42645;
+  /* one scale: six text sizes, three corners */
+  --fs-xs: 13px;
+  --fs-s: 16px;
+  --fs-m: 18px;
+  --fs-l: 24px;
+  --fs-xl: 36px;
+  --fs-xxl: 44px;
+  --r-s: 14px;
+  --r-m: 18px;
+  --r-l: 24px;
+  --tap: 56px;
+  --edge: 5px; /* the solid lower edge of cards and buttons */
+  --help-w: 368px; /* the help panel of an activity */
+  --focus: var(--text);
+  /* model and block colours, shared with the code canvas */
+  --motor: #ff6b5b; /* coral */
+  --motor-edge: #b3483e;
+  --sensor: #2ec4b6; /* teal */
+  --light: #ffc93c; /* sun */
+  --canvas: #16294b;
+  /* on the canvas */
+  --on-canvas: #f4f7ff;
+  --on-canvas-soft: #b9c6e4;
+  --canvas-btn: rgb(36 55 94 / 0.88);
+  --canvas-line: #3a5285;
+  --grid-minor: rgb(126 166 236 / 0.09);
+  --grid-major: rgb(126 166 236 / 0.18);
+  --blk-ink: #13203a;
+  --cat-trigger: #a3e36a; /* lime */
+  --cat-motor: var(--motor);
+  --cat-light: var(--light);
+  --cat-sound: #b892ff; /* lilac */
+  --cat-control: #5cb8ff; /* sky */
+  --stamp-orange: #ffab66;
+  --stamp-pink: #ff9ecb;
+  --cat-model: var(--sensor);
+  --cat-model-edge: #1d7f77;
+  --font:
+    'Andika', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color-scheme: light;
+}
+
+/* Phones held sideways: the same scale, one step down. */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --fs-xs: 12px;
+    --fs-s: 15px;
+    --fs-m: 17px;
+    --fs-l: 20px;
+    --fs-xl: 26px;
+    --fs-xxl: 28px;
+    --tap: 48px;
+    --edge: 4px;
+    --help-w: 312px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+/* The app fills the window. The start page (no data-page) scrolls like any other page. */
+html[data-page],
+html[data-page] body,
+#app {
+  height: 100%;
+}
+html:not([data-page]) #app {
+  display: none;
+}
+html[data-page] {
+  overscroll-behavior: none;
+}
+html[data-page] body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  background: radial-gradient(var(--mat-dot) 2.5px, transparent 3px) 0 0 / 40px 40px var(--mat);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 0 1.2em;
+  font-weight: 700;
+  transition:
+    transform 0.08s ease,
+    filter 0.15s ease;
+}
+button:active {
+  transform: scale(0.94);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* --- the shell: one screen, and the trademark line under it ---------------- */
+.app {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  height: 100%;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+main.screen,
+.screen-inside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+  padding: 20px 36px 14px;
+}
+/* Get ready is a screen too, but belongs to an activity. */
+.screen-inside {
+  height: 100%;
+}
+/* The part of a screen that scrolls when it is too tall. The room around it keeps the edges and
+   focus rings of what is inside from being cut off. */
+.screen-scroll {
+  flex: 1;
+  min-height: 0;
+  margin: -8px -10px;
+  padding: 8px 10px 10px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+/* The code screens fill everything above the trademark line. */
+main.main-editor {
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+}
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 4px 12px 6px;
+  color: var(--text-soft);
+  font-size: var(--fs-xs);
+  line-height: 1.3;
+  text-align: center;
+}
+/* --- toast & sim panel --------------------------------------------------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 44px);
+  transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  background: var(--card);
+  color: var(--text);
+  border: 2px solid var(--card-edge);
+  padding: 10px 14px;
+  border-radius: var(--r-m);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--card-edge);
+  z-index: 70;
+}
+/* It goes by itself; taps reach what is under it. */
+.toast.passing {
+  pointer-events: none;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Phones held sideways: less air, and nothing to tap where a browser bar may sit. */
+@media (max-height: 520px) and (orientation: landscape) {
+  main.screen,
+  .screen-inside {
+    gap: 10px;
+    padding: 8px 20px 26px;
+  }
+  footer {
+    padding: 2px 8px;
+  }
+}
+
+/* In the editor the tray owns the bottom edge, so app toasts sit at the top. */
+.app:has(main.main-editor) .toast {
+  bottom: auto;
+  top: calc(env(safe-area-inset-top) + 6px);
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  /*
+   * The top row is full of controls (help, zoom, Stop, Play) and the tips bubble sits at the
+   * bottom, so toasts go just under the top row, over the canvas.
+   */
+  .app:has(main.main-editor) .toast {
+    top: calc(env(safe-area-inset-top) + 76px);
+    max-width: calc(100% - 200px);
+  }
+}
+
+/* In an activity: over the canvas, between the buttons at its sides. */
+.app:has(.ed) .toast {
+  --beside: 0px;
+  top: calc(env(safe-area-inset-top) + 130px);
+  left: calc(50% + var(--beside) / 2);
+  max-width: calc(100% - var(--beside) - 200px);
+}
+.app:has(.ed.with-aside) .toast {
+  --beside: var(--help-w);
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .app:has(.ed) .toast {
+    top: calc(env(safe-area-inset-top) + 84px);
+    /* Play and Stop stand at the right. */
+    left: calc(50% + var(--beside) / 2 - 36px);
+    max-width: calc(100% - var(--beside) - 150px);
+  }
+}
+
+/* --- "turn your phone sideways" cover (phones are landscape only) ------------ */
+/* A screen made for a phone on its side is wider than the cover over it. */
+.app[inert] {
+  overflow: hidden;
+}
+.rotate-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(var(--mat-dot) 2.5px, transparent 3px) 0 0 / 40px 40px var(--mat);
+  color: var(--text);
+}
+.rotate-cover h2 {
+  margin: 8px 0 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.rotate-cover p {
+  margin: 0;
+  max-width: 22em;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+}
+.rotate-cover small {
+  position: absolute;
+  inset: auto 24px calc(12px + env(safe-area-inset-bottom));
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.rotate-phone rect {
+  fill: var(--look);
+}
+.rotate-phone {
+  transform-origin: 60px 64px;
+  animation: rotate-phone 2.6s ease-in-out infinite;
+}
+@keyframes rotate-phone {
+  0%,
+  25% {
+    transform: rotate(0deg);
+  }
+  55%,
+  85% {
+    transform: rotate(-90deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rotate-phone {
+    animation: none;
+    transform: rotate(-45deg);
+  }
+}

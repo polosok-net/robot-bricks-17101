@@ -1,0 +1,198 @@
+/* An activity: its name in the header, and the help panel at the left of the canvas. The editor
+   places both. */
+.jr-head h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.jr-head p {
+  margin: 2px 0 0;
+  max-width: 420px;
+  font-size: var(--fs-m);
+  line-height: 1.25;
+  color: var(--text-soft);
+}
+
+/* --- help panel ----------------------------------------------------------------------------- */
+.jr-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.jr-panel > * {
+  flex: none;
+}
+.jr-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.jr-panel-head .rb-btn {
+  width: 56px;
+  height: 56px;
+}
+.jr-dots {
+  display: flex;
+  gap: 8px;
+}
+.jr-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 2px solid var(--text-soft);
+}
+.jr-dots span.past {
+  background: var(--text-soft);
+}
+.jr-dots span.on {
+  width: 30px;
+  background: var(--look);
+  border-color: var(--look-edge);
+}
+.jr-panel-tip {
+  height: 136px;
+}
+.jr-panel-tip .pg {
+  scale: 1.15;
+}
+.jr-panel-say {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.jr-panel-say > div {
+  flex: 1;
+  min-width: 0;
+}
+.jr-panel-say h2 {
+  margin: 0;
+  font-size: var(--fs-l);
+  line-height: 1.2;
+}
+.jr-panel-say p {
+  margin: 4px 0 0;
+  font-size: var(--fs-m);
+  line-height: 1.3;
+  color: var(--text-soft);
+}
+.jr-panel-say .rb-btn {
+  width: 72px;
+  height: 64px;
+}
+.jr-panel .jr-panel-model {
+  flex: 1 0 120px; /* a long tip leaves it no more than this */
+}
+
+/* --- the yellow ring ------------------------------------------------------------------------- */
+.jr-tour {
+  position: absolute;
+  inset: 0;
+  /* Over the canvas and the tray; it takes no touches, and a pop-up hides it. */
+  z-index: 30;
+  pointer-events: none;
+}
+.jr-activity:has(.ed-pops > *) .jr-tour {
+  visibility: hidden;
+}
+.jr-spot {
+  position: absolute;
+  border-radius: var(--r-l);
+  border: 4px solid var(--look);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--look) 35%, transparent);
+  animation: jr-spot 1.4s ease-in-out infinite;
+}
+@keyframes jr-spot {
+  50% {
+    box-shadow: 0 0 0 11px color-mix(in srgb, var(--look) 15%, transparent);
+  }
+}
+
+/* --- phones held sideways -------------------------------------- */
+@media (max-width: 700px), (max-height: 520px) {
+  /* The name of the activity is in the help; here it is only read aloud. */
+  .jr-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .jr-panel {
+    display: grid;
+    grid-template: auto auto minmax(66px, 1fr) / minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .jr-panel.has-tip {
+    grid-template-rows: auto 76px auto minmax(66px, 1fr);
+  }
+  .jr-panel.has-go {
+    grid-template-rows: auto auto auto minmax(66px, 1fr);
+  }
+  /* A button needs the room: the two pictures stand side by side. */
+  .jr-panel.has-tip.has-go {
+    grid-template:
+      'head head' auto
+      'tip model' minmax(66px, 1fr)
+      'say say' auto
+      'go go' auto / minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .has-tip.has-go .jr-panel-head {
+    grid-area: head;
+  }
+  .has-tip.has-go .jr-panel-tip {
+    grid-area: tip;
+  }
+  .has-tip.has-go .jr-panel-model {
+    grid-area: model;
+  }
+  .has-tip.has-go .jr-panel-say {
+    grid-area: say;
+  }
+  .has-tip.has-go .jr-panel-go {
+    grid-area: go;
+  }
+  .jr-panel .jr-panel-go {
+    min-height: 52px;
+    margin-bottom: 4px;
+  }
+  .jr-panel-head .rb-btn {
+    width: 48px;
+    height: 48px;
+  }
+  .jr-panel.is-long {
+    row-gap: 4px;
+  }
+  .jr-panel.is-long .jr-panel-say p {
+    font-size: var(--fs-s);
+    line-height: 1.2;
+  }
+  .jr-panel-tip {
+    height: auto;
+    padding: 4px;
+  }
+  .jr-panel-tip .pg {
+    scale: 0.8;
+  }
+  .has-go .jr-panel-tip .pg {
+    scale: 0.66;
+  }
+  .jr-panel-say .rb-btn {
+    width: 56px;
+    height: 48px;
+  }
+  .jr-panel .jr-panel-model {
+    padding: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-spot {
+    animation: none;
+  }
+}

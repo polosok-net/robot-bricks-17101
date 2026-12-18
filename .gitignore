@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-links-on/
+.DS_Store
+*.local
+.env*
+dev-dist/
+playwright-report/
+test-results/

@@ -1,0 +1,46 @@
+# Keeps the README's screenshots like the app: takes them again after a merge to main and commits
+# those that changed. It fails when a screen can't be reached any more: see scripts/screenshots.ts.
+# Budget (free plan, 2000 min/month): one Linux job, ~2 min per run, ~40 merges/month => ~80 min.
+name: Screenshots
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+permissions:
+  contents: write # to commit the pictures
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run screenshots
+      # A push made with the workflow's own token starts no other workflow, so this can't loop.
+      - name: Commit the pictures that changed
+        run: |
+          git add docs/screenshots
+          if git diff --cached --quiet; then
+            echo 'The screenshots still look like the app.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the screenshots in the README'
+          git pull --rebase origin main
+          git push origin HEAD:main

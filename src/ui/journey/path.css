@@ -1,0 +1,379 @@
+/* A model's path and First steps: the yellow card on the left, the dotted trail on the right. */
+.jr-path-screen {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(300px, 440px) minmax(0, 1fr);
+  gap: 36px;
+}
+.jr-path-screen.is-steps {
+  grid-template-columns: minmax(280px, 370px) minmax(0, 1fr);
+}
+.jr-left,
+.jr-right {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* --- what to do next --------------------------------------------------------------- */
+.jr-next-card {
+  flex: 1;
+  min-height: 0;
+  max-height: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 22px 28px;
+  background: var(--next-card);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--look-edge);
+}
+.jr-next-card .rb-picture {
+  border-radius: var(--r-m);
+  background: var(--pic-cream);
+}
+.jr-next-text p {
+  margin: 0;
+  font-size: var(--fs-m);
+  line-height: 1.3;
+}
+.jr-next-text h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.rb-btn.jr-go {
+  gap: 8px;
+  min-height: 92px;
+  font-size: var(--fs-xl);
+}
+.rb-btn.jr-go svg {
+  width: 40px;
+  height: 40px;
+}
+.jr-built[aria-pressed='true'] {
+  background: var(--pic-green);
+  outline: 4px solid var(--text);
+  outline-offset: -4px;
+}
+
+/* --- the trail ------------------------------------------------------------------------ */
+.jr-trail-box {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  --ring: 96px;
+  --ring-next: 132px;
+  --dot: 10px;
+  --step: 26px;
+}
+.jr-trail {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 8px 0 0;
+  overflow-y: auto;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: minmax(min-content, 1fr);
+  max-height: calc(var(--rows) * 240px);
+}
+.jr-trail > li {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  justify-content: center;
+}
+/* The dots from the middle of one stop to the middle of the next. */
+.jr-trail > li::after {
+  position: absolute;
+  z-index: -1;
+  background: radial-gradient(
+      circle,
+      var(--draw-port) calc(var(--dot) / 2 - 0.5px),
+      transparent calc(var(--dot) / 2)
+    )
+    center / var(--step) var(--step);
+}
+.jr-trail > .right::after,
+.jr-trail > .left::after {
+  content: '';
+  left: 50%;
+  top: calc((var(--ring-next) - var(--step)) / 2);
+  width: 100%;
+  height: var(--step);
+  background-repeat: repeat-x;
+}
+.jr-trail > .left::after {
+  left: -50%;
+}
+.jr-trail > .down::after {
+  content: '';
+  left: calc(50% - var(--step) / 2);
+  top: calc(var(--ring-next) / 2);
+  width: var(--step);
+  height: 100%;
+  background-repeat: repeat-y;
+}
+.jr-stop {
+  width: 100%;
+  min-width: 0;
+  height: max-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2px 8px;
+  border-radius: var(--r-m);
+  background: transparent;
+  font-size: var(--fs-m);
+  line-height: 1.2;
+}
+.jr-stop:active {
+  transform: none;
+}
+.jr-stop-ring {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--ring);
+  height: var(--ring);
+  margin: calc((var(--ring-next) - var(--ring)) / 2) 0;
+  border-radius: 50%;
+  background: var(--card);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--card-edge);
+}
+.jr-stop-ring > svg {
+  width: 52%;
+  height: 52%;
+}
+.jr-stop.is-done .jr-stop-ring {
+  background: var(--go);
+  color: var(--on-tone);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--go-edge);
+}
+.jr-stop.is-locked .jr-stop-ring {
+  color: var(--text-soft);
+}
+.jr-stop.is-open .jr-stop-ring {
+  border: 4px solid var(--text);
+}
+.jr-stop.is-next .jr-stop-ring {
+  width: var(--ring-next);
+  height: var(--ring-next);
+  margin: 0;
+  border: 5px solid var(--text);
+  background: var(--next-card);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--look-edge);
+}
+.jr-badge {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--card);
+}
+.jr-badge svg {
+  width: 22px;
+  height: 22px;
+}
+.jr-stop-name {
+  margin-top: 8px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--mat);
+  overflow-wrap: anywhere;
+}
+/* The big stop is right above its own name; the others have a little air there already. */
+.jr-stop:not(.is-next) .jr-stop-name {
+  margin-top: calc(12px - (var(--ring-next) - var(--ring)) / 2);
+}
+.jr-stop-goal {
+  margin-top: 4px;
+  padding: 0 8px;
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+/* A locked stop was tapped: its lock wiggles, and the stop to do first stands out. */
+.jr-stop.is-tapped .jr-badge {
+  animation: jr-wiggle 0.5s ease-in-out;
+}
+.jr-stop.is-first .jr-stop-ring {
+  outline: 6px solid var(--look-edge);
+  outline-offset: 5px;
+  animation: jr-pulse 0.6s ease-in-out 3;
+}
+@keyframes jr-wiggle {
+  20%,
+  60% {
+    transform: rotate(-22deg) scale(1.15);
+  }
+  40%,
+  80% {
+    transform: rotate(22deg) scale(1.15);
+  }
+}
+@keyframes jr-pulse {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.jr-hint {
+  flex: none;
+  min-height: 3em;
+  margin: 10px 0 0;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+  text-align: center;
+}
+.jr-hint.is-message {
+  color: var(--text);
+  font-weight: 700;
+}
+.is-steps .jr-hint {
+  min-height: 1.5em;
+  margin: 0;
+}
+
+/* --- after First steps ------------------------------------------------------------------ */
+.jr-then {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.jr-then h2 {
+  margin: 0 0 4px;
+}
+.jr-then p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+}
+.jr-then-pic {
+  flex: none;
+  width: 190px;
+  height: 150px;
+  padding: 12px;
+  border-radius: var(--r-m);
+  background: var(--pic-cream);
+}
+
+@media (max-width: 1000px) {
+  .jr-path-screen,
+  .jr-path-screen.is-steps {
+    grid-template-columns: minmax(230px, 1fr) 2fr;
+    gap: 20px;
+  }
+  .jr-trail-box {
+    --ring: 76px;
+    --ring-next: 100px;
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .jr-path-screen,
+  .jr-path-screen.is-steps {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 22px;
+  }
+  .jr-left,
+  .jr-right {
+    gap: 8px;
+  }
+  .jr-next-card {
+    gap: 6px;
+    padding: 12px 12px 14px;
+    border-radius: var(--r-m);
+  }
+  .jr-next-text h2 {
+    font-size: var(--fs-l);
+    line-height: 1.2;
+  }
+  .jr-next-text p {
+    font-size: var(--fs-s);
+  }
+  .rb-btn.jr-go {
+    min-height: 56px;
+    font-size: var(--fs-l);
+  }
+  .rb-btn.jr-go svg {
+    width: 28px;
+    height: 28px;
+  }
+  .jr-trail-box {
+    --ring: 62px;
+    --ring-next: 80px;
+    --dot: 7px;
+    --step: 17px;
+  }
+  .jr-trail {
+    max-height: none;
+  }
+  .jr-stop {
+    font-size: var(--fs-s);
+  }
+  .jr-stop-ring,
+  .jr-stop.is-next .jr-stop-ring {
+    box-shadow: 0 var(--edge) 0 var(--card-edge);
+  }
+  .jr-stop.is-next .jr-stop-ring {
+    border-width: 4px;
+    box-shadow: 0 var(--edge) 0 var(--look-edge);
+  }
+  .jr-stop.is-done .jr-stop-ring {
+    box-shadow: 0 var(--edge) 0 var(--go-edge);
+  }
+  .jr-badge {
+    right: -7px;
+    top: -7px;
+    width: 28px;
+    height: 28px;
+  }
+  .jr-badge svg {
+    width: 17px;
+    height: 17px;
+  }
+  .jr-stop-name,
+  .jr-stop-goal {
+    padding: 0 2px;
+  }
+  .jr-hint {
+    min-height: 0;
+    margin: 0;
+  }
+  /* No room to say it twice: the stops themselves point out what to do. */
+  .jr-hint:not(.is-message) {
+    display: none;
+  }
+  .jr-then {
+    padding: 8px 14px;
+    border-radius: var(--r-m);
+  }
+  .jr-then h2 {
+    font-size: var(--fs-m);
+  }
+  .jr-then p {
+    font-size: var(--fs-s);
+    line-height: 1.25;
+  }
+  .jr-then-pic {
+    width: 88px;
+    height: 66px;
+    padding: 6px;
+  }
+}

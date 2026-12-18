@@ -1,0 +1,532 @@
+/* The start page, and the bar over "Try it without a hub". Sizes and colours come from the tokens
+   in app.css; cards, buttons and pictures from the kit. */
+.st-page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: calc(22px + env(safe-area-inset-top)) calc(40px + env(safe-area-inset-right))
+    calc(28px + env(safe-area-inset-bottom)) calc(40px + env(safe-area-inset-left));
+  font-size: var(--fs-m);
+  line-height: 1.5;
+}
+:where(.st-page) main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 60px;
+}
+:where(.st-page) h1,
+:where(.st-page) h2,
+:where(.st-page) h3,
+:where(.st-page) p {
+  margin: 0;
+}
+:where(.st-page) h1 {
+  font-size: var(--fs-xxl);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+:where(.st-page) h2,
+.st-page .st-devices h2 {
+  margin-bottom: 20px;
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+}
+:where(.st-page) h3 {
+  font-size: var(--fs-l);
+  line-height: 1.25;
+}
+:where(.st-page) p {
+  color: var(--text-soft);
+}
+:where(.st-page) ul,
+:where(.st-page) ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+:where(.st-page) a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.st-page .rb-picture {
+  flex: none;
+}
+
+.st-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+  margin-bottom: 34px;
+}
+.st-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  color: inherit;
+  font-weight: 700;
+}
+.st-narrow {
+  display: none;
+}
+.st-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 3px 0 var(--card-edge);
+  font-size: var(--fs-s);
+}
+.st-page .st-stars svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--star);
+  color: var(--star);
+}
+.st-link svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* --- the top: what it is, and Start ----------------------------------------------------------- */
+.st-hero {
+  display: grid;
+  grid-template:
+    'early scene' auto
+    'title scene' 1fr
+    'lead scene' auto
+    'actions scene' 1fr / minmax(0, 1fr) minmax(0, 520px);
+  align-items: start;
+  gap: 22px 52px;
+}
+.st-hero h1 {
+  grid-area: title;
+  align-self: end;
+}
+.st-early {
+  grid-area: early;
+  justify-self: start;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 16px 8px 12px;
+  border-radius: var(--r-s);
+  background: var(--pic-cream);
+  box-shadow: 0 4px 0 var(--note-edge);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.st-page .st-early {
+  color: var(--text);
+}
+.st-early > :last-child {
+  align-self: center;
+}
+.st-page .st-lead {
+  grid-area: lead;
+  font-size: var(--fs-l);
+  line-height: 1.4;
+  color: var(--text);
+}
+.st-scene {
+  grid-area: scene;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+}
+.st-scene .rb-picture {
+  height: 290px;
+}
+.st-canvas {
+  padding: 22px 26px 8px;
+  border-radius: var(--r-s);
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    200px 200px,
+    200px 200px,
+    40px 40px,
+    40px 40px;
+}
+.st-strip {
+  display: block;
+  width: calc(var(--w) * 1px);
+  max-width: 100%;
+  overflow: visible;
+}
+.st-fill {
+  fill: var(--cat);
+}
+.st-glyph {
+  color: var(--blk-ink);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-count rect {
+  fill: var(--card);
+}
+.st-count text {
+  fill: var(--blk-ink);
+  font-size: var(--fs-s);
+  font-weight: 700;
+}
+.st-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.st-actions .rb-btn {
+  flex: 1 1 180px;
+}
+.st-actions .st-try.is-l {
+  flex-basis: 240px;
+  padding: 0 20px;
+  font-size: var(--fs-m);
+}
+.st-page .st-noscript {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* --- how it works, the models ------------------------------------------------------------------ */
+.st-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.st-steps li {
+  padding: 14px 14px 20px;
+}
+.st-steps .rb-picture {
+  height: 180px;
+}
+.st-next {
+  background: var(--next-card);
+}
+.st-steps .st-strip {
+  width: auto;
+  height: 84px;
+}
+.st-steps h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+.st-steps .rb-number {
+  width: 38px;
+  height: 38px;
+  font-size: var(--fs-m);
+}
+.st-models {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.st-models li {
+  padding: 10px 10px 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.st-models .rb-picture {
+  height: 150px;
+  margin-bottom: 8px;
+}
+.st-model-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+}
+.st-testing {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border-radius: var(--r-m);
+  background: var(--pic-cream);
+}
+.st-testing strong {
+  color: var(--text);
+}
+.bg-cream {
+  background: var(--pic-cream);
+}
+
+/* --- devices, questions, the code --------------------------------------------------------------- */
+.st-devices {
+  padding: 30px;
+}
+.st-devices ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.st-devices li {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--r-m);
+  background: var(--mat);
+}
+.st-devices li svg {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.st-devices strong {
+  color: var(--text);
+}
+.st-questions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px 44px;
+}
+.st-questions h3 {
+  margin-bottom: 4px;
+}
+.st-code {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 36px;
+  border-radius: var(--r-l);
+  background: var(--canvas);
+}
+.st-page .st-code h2,
+.st-page .st-code p {
+  margin-bottom: 10px;
+  color: var(--on-canvas);
+}
+.st-page .st-code strong {
+  color: var(--card);
+}
+.st-code > :first-child {
+  flex: 1;
+}
+.st-code-links {
+  flex: none;
+  display: grid;
+  gap: 16px;
+  width: min(380px, 100%);
+}
+.st-page .st-address {
+  overflow-wrap: anywhere;
+}
+.st-foot {
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 60px;
+  padding: 0;
+  text-align: center;
+  font-size: var(--fs-xs);
+}
+.st-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* --- narrower, and phones ----------------------------------------------------------------------- */
+@media (max-width: 1020px) {
+  .st-model-name {
+    flex-direction: column;
+  }
+  .st-hero {
+    grid-template-rows: auto auto auto auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    column-gap: 32px;
+  }
+  .st-devices ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .st-page {
+    padding-top: calc(8px + env(safe-area-inset-top));
+  }
+  :where(.st-page) main {
+    gap: 40px;
+  }
+  .st-top {
+    margin-bottom: 6px;
+  }
+  .st-hero {
+    row-gap: 14px;
+  }
+  .st-actions .rb-btn {
+    flex-basis: 120px;
+  }
+  .st-actions .st-try.is-l {
+    flex-basis: 220px;
+  }
+  .st-page .st-lead {
+    font-size: var(--fs-m);
+  }
+  .st-scene {
+    padding: 12px;
+    gap: 10px;
+  }
+  .st-scene .rb-picture {
+    height: 150px;
+  }
+  .st-canvas {
+    padding: 12px 16px 6px;
+  }
+  .st-scene .st-strip {
+    width: 260px;
+  }
+  .st-steps .rb-picture,
+  .st-models .rb-picture {
+    height: 120px;
+  }
+}
+@media (max-width: 700px) {
+  .st-page {
+    padding: calc(14px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right))
+      calc(28px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+  }
+  :where(.st-page) main {
+    gap: 44px;
+  }
+  :where(.st-page) h1 {
+    font-size: var(--fs-xl);
+  }
+  :where(.st-page) h2,
+  .st-page .st-devices h2 {
+    margin-bottom: 16px;
+    font-size: var(--fs-l);
+  }
+  :where(.st-page) h3 {
+    font-size: var(--fs-m);
+  }
+  .st-top {
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .st-wide,
+  .st-link > svg {
+    display: none;
+  }
+  .st-narrow {
+    display: inline;
+  }
+  .st-early {
+    justify-self: stretch;
+  }
+  .st-hero {
+    grid-template: 'early' 'title' 'lead' 'actions' 'scene' / minmax(0, 1fr);
+    gap: 16px;
+  }
+  .st-page .st-lead {
+    font-size: var(--fs-m);
+  }
+  .st-scene {
+    align-self: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+  .st-scene .rb-picture {
+    height: 190px;
+  }
+  .st-canvas {
+    padding: 14px 16px 6px;
+  }
+  .st-scene .st-strip {
+    width: 220px;
+  }
+  .st-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-steps .rb-picture {
+    height: 150px;
+  }
+  .st-models {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .st-models li:first-child {
+    grid-column: 1 / -1;
+  }
+  .st-models .rb-picture {
+    height: 124px;
+  }
+  .st-devices {
+    padding: 20px;
+  }
+  .st-questions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-code {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 24px;
+  }
+}
+
+/* --- try it without a hub ------------------------------------------------------------------------ */
+.app.try {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.try-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px calc(12px + var(--edge));
+  background: var(--next-card);
+  color: var(--on-tone);
+}
+.try-bar > div {
+  flex: 1;
+  min-width: 0;
+}
+.try-bar h1,
+.try-bar p {
+  margin: 0;
+  line-height: 1.25;
+}
+.try-bar h1 {
+  font-size: var(--fs-l);
+}
+.try-bar p {
+  font-size: var(--fs-m);
+}
+.try-wait {
+  text-align: center;
+}
+@media (max-width: 700px), (max-height: 520px) {
+  .try-bar {
+    gap: 12px;
+    padding: 4px 12px calc(4px + var(--edge));
+  }
+  .try-bar p {
+    font-size: var(--fs-xs);
+  }
+  .try-bar .rb-btn.icon-only {
+    width: var(--tap);
+    height: var(--tap);
+  }
+}

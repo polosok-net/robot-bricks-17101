@@ -1,0 +1,278 @@
+/* The build card: the book, what to build, when to stop, and the cables. */
+.jr-build {
+  flex: 1;
+  min-height: 0;
+  max-height: 700px;
+  display: grid;
+  grid-template:
+    'book build stop' minmax(0, 1fr)
+    'book cables cables' auto
+    'note actions actions' auto / minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px 28px;
+}
+.jr-build.has-before {
+  grid-template:
+    'book before build stop' minmax(0, 1fr)
+    'book cables cables cables' auto
+    'note actions actions actions' auto / minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(
+      0,
+      1fr
+    );
+  gap: 22px 20px;
+}
+.jr-build-book {
+  grid-area: book;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 26px;
+  background: var(--next-card);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--look-edge);
+}
+.jr-build-book h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+.jr-build-manual {
+  font-size: var(--fs-m);
+  text-align: center;
+}
+.jr-build-book .rb-picture {
+  width: 100%;
+}
+.jr-build-book .rb-btn.is-plain {
+  background: var(--card);
+  box-shadow: 0 var(--edge) 0 var(--look-edge);
+}
+.jr-build-step.is-before {
+  grid-area: before;
+}
+.jr-build-step.is-build {
+  grid-area: build;
+}
+.jr-build-step.is-stop {
+  grid-area: stop;
+}
+.jr-build-step .rb-caption {
+  min-height: 76px;
+  text-align: left;
+}
+.jr-build-step.is-before .rb-caption {
+  font-size: var(--fs-m);
+  padding: 6px 0;
+}
+.jr-build-step small {
+  display: block;
+  color: var(--text-soft);
+  font-size: var(--fs-s);
+  font-weight: 400;
+}
+.jr-build-note {
+  grid-area: note;
+  align-self: center;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-m);
+  line-height: 1.35;
+}
+.jr-build-actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+}
+.rb-btn.jr-built-it {
+  flex: 0 1 360px;
+  min-height: 92px;
+  font-size: var(--fs-xl);
+}
+.rb-btn.jr-built-it svg {
+  width: 34px;
+  height: 34px;
+}
+
+.jr-cables {
+  grid-area: cables;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 14px 18px;
+  list-style: none;
+}
+.jr-cables li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.jr-cables small {
+  color: var(--text-soft);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  text-align: center;
+}
+.jr-cable {
+  display: flex;
+  align-items: center;
+}
+.jr-cable b {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-s);
+  background: var(--text);
+  color: var(--card);
+  font-size: var(--fs-l);
+}
+.jr-cable-end {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  margin-left: 18px;
+  border-radius: var(--r-s);
+  background: var(--mat);
+}
+/* The cable itself. */
+.jr-cable-end::before {
+  content: '';
+  position: absolute;
+  right: 100%;
+  width: 18px;
+  height: 6px;
+  background: var(--text);
+}
+.jr-cable-end svg {
+  width: 36px;
+  height: 36px;
+}
+.jr-cables .is-new .jr-cable-end {
+  background: var(--look);
+  color: var(--on-tone);
+}
+.jr-cable-end em {
+  position: absolute;
+  right: -14px;
+  top: -8px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--card);
+  font-size: var(--fs-xs);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .jr-build,
+  .jr-build.has-before {
+    gap: 10px 14px;
+    grid-template:
+      'book build stop' minmax(0, 1fr)
+      'note note note' auto
+      'cables cables actions' auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .jr-build.has-before {
+    grid-template:
+      'book before build stop' minmax(0, 1fr)
+      'note note note note' auto
+      'cables cables actions actions' auto / minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(
+        0,
+        1fr
+      );
+  }
+  .jr-build-book {
+    padding: 8px 8px 12px;
+    border-radius: var(--r-m);
+  }
+  .jr-build-book h2 {
+    gap: 8px;
+    font-size: var(--fs-m);
+  }
+  .jr-build-manual {
+    font-size: var(--fs-xs);
+    line-height: 1.2;
+  }
+  .jr-build-book .rb-picture {
+    padding: 4px;
+  }
+  .jr-build-book .rb-btn {
+    padding: 0 10px;
+    font-size: var(--fs-s);
+  }
+  .jr-build-step {
+    border-radius: var(--r-m);
+  }
+  .jr-build-step .rb-caption {
+    min-height: 46px;
+    gap: 8px;
+    font-size: var(--fs-l);
+    line-height: 1.15;
+  }
+  .jr-build-step.is-before .rb-caption {
+    padding: 3px 0;
+    font-size: var(--fs-xs);
+  }
+  .jr-build-step small {
+    font-size: var(--fs-xs);
+  }
+  .jr-build-note {
+    font-size: var(--fs-xs);
+    line-height: 1.25;
+  }
+  .jr-cables {
+    gap: 4px;
+    padding: 8px 10px;
+    border-radius: var(--r-m);
+  }
+  .jr-cables small {
+    display: none;
+  }
+  .jr-cable b {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    font-size: var(--fs-m);
+  }
+  .jr-cable-end {
+    width: 42px;
+    height: 42px;
+    margin-left: 9px;
+    border-radius: 11px;
+  }
+  .jr-cable-end::before {
+    width: 9px;
+    height: 5px;
+  }
+  .jr-cable-end svg {
+    width: 28px;
+    height: 28px;
+  }
+  .jr-cable-end em {
+    right: -8px;
+    top: -7px;
+    padding: 0 4px;
+  }
+  .jr-build-actions {
+    gap: 12px;
+  }
+  .jr-build-actions .rb-btn {
+    min-height: 58px;
+    padding: 0 14px;
+    font-size: var(--fs-m);
+  }
+  .rb-btn.jr-built-it {
+    flex: 1;
+    font-size: var(--fs-l);
+  }
+}

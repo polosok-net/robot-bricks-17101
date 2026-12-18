@@ -1,0 +1,1645 @@
+/* Block editor: the header on the mat, then the canvas and the tray as cards. An activity puts its
+   help panel beside them. Colours come from the tokens in app.css. */
+.ed {
+  --side: 24px;
+  --gap: 24px;
+  --tray-h: 112px;
+  --tray-scale: 0.8;
+  --top: 116px;
+  --left: var(--side); /* of the canvas and the tray */
+  --low: calc(var(--tray-h) + var(--gap) + 8px); /* under the canvas */
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.ed.with-aside {
+  --left: calc(var(--side) + var(--help-w) + var(--gap));
+}
+
+/* --- canvas -------------------------------------------------------------- */
+.ed-canvas {
+  position: absolute;
+  inset: var(--top) var(--side) var(--low) var(--left);
+  overflow: hidden;
+  border-radius: var(--r-l);
+  border: 4px solid var(--text);
+  touch-action: none;
+  cursor: grab;
+  background-color: var(--canvas);
+  background-image:
+    linear-gradient(var(--grid-major) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, var(--grid-major) 1.5px, transparent 1.5px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  box-shadow: inset 0 0 120px rgb(0 0 0 / 0.35);
+}
+.ed-canvas:active {
+  cursor: grabbing;
+}
+.ed-world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.strip.lifted {
+  z-index: 5;
+  filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.45));
+}
+.strip.to-trash {
+  opacity: 0.4;
+}
+.end-slot {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  width: 72px;
+  height: 80px;
+  pointer-events: none;
+}
+
+/* --- blocks -------------------------------------------------------------- */
+.cat-trigger {
+  --cat: var(--cat-trigger);
+}
+.cat-motor {
+  --cat: var(--cat-motor);
+}
+.cat-light {
+  --cat: var(--cat-light);
+}
+.cat-sound {
+  --cat: var(--cat-sound);
+}
+.cat-control {
+  --cat: var(--cat-control);
+}
+.cat-model {
+  --cat: var(--cat-model);
+}
+
+.blk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--blk-ink);
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+.ed.ready .blk {
+  animation: blk-in 0.24s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.blk-shape {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.blk-fill {
+  fill: var(--cat);
+  stroke: rgb(255 255 255 / 0.4);
+  stroke-width: 1.5;
+}
+.blk-depth {
+  fill: color-mix(in srgb, var(--cat) 55%, #000);
+}
+.blk-body {
+  fill: rgb(8 16 34 / 0.38);
+}
+.blk-model-frame {
+  fill: none;
+  stroke: var(--blk-ink);
+  stroke-opacity: 0.5;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.blk-mini-play {
+  fill: var(--blk-ink);
+}
+.blk-glyph {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.blk-port {
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--blk-ink);
+  color: var(--on-canvas);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+.blk-badge {
+  position: absolute;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 13px;
+  background: var(--on-canvas);
+  color: var(--blk-ink);
+  font-size: 15px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+.blk-badge svg:not([width]) {
+  width: 20px;
+  height: 20px;
+}
+.blk-badge b {
+  font-weight: 800;
+}
+.blk-loop {
+  pointer-events: none;
+}
+.blk-loop .blk-fill,
+.blk-loop .blk-depth,
+.blk-loop .blk-glyph {
+  pointer-events: visiblePainted;
+}
+.blk-loop .blk-hit {
+  pointer-events: all;
+}
+.loop-empty {
+  position: absolute;
+  border: 2.5px dashed rgb(255 255 255 / 0.35);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.blk-gap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 16px;
+  border: 3px dashed rgb(255 255 255 / 0.75);
+  background: rgb(255 255 255 / 0.1);
+  transition: transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  animation: gap-in 0.18s ease-out;
+}
+.blk:focus-visible .blk-fill,
+.blk.editing .blk-fill {
+  stroke: var(--look);
+  stroke-width: 5;
+}
+.ed .blk.running {
+  animation: glow 0.8s ease-in-out infinite alternate;
+  z-index: 1;
+}
+.ed.dragging .blk,
+.ed.dragging .ed-canvas {
+  cursor: grabbing;
+}
+
+/* --- drag ghost ---------------------------------------------------------- */
+.ed-ghost {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 30;
+}
+.ghost-inner {
+  position: relative;
+  scale: 1.06;
+  filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.45));
+  transition: opacity 0.15s;
+}
+.ghost-inner .blk {
+  transition: none;
+}
+.ghost-inner.trash {
+  opacity: 0.45;
+}
+
+/* --- the help panel's place ---------------------------------------------- */
+.ed-aside {
+  position: absolute;
+  inset: var(--top) auto 8px var(--side);
+  width: var(--help-w);
+  z-index: 20;
+  touch-action: pan-y;
+}
+
+/* --- header -------------------------------------------------------------- */
+.ed-top {
+  /* No layer of its own: Stop and Play go above the pop-ups, the rest stays below them. */
+  position: absolute;
+  top: 20px;
+  left: var(--side);
+  right: var(--side);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+.ed-top > * {
+  pointer-events: auto;
+}
+.ed-top-start,
+.ed-top-end {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+.ed-top-end {
+  z-index: 60;
+  flex: none;
+  gap: 20px;
+}
+.ed-top .icon-only {
+  width: 64px;
+  height: 64px;
+}
+.ed-top .rb-btn svg {
+  width: 30px;
+  height: 30px;
+}
+.ed-play,
+.ed-stop {
+  width: 100px;
+  height: 80px;
+  padding: 0;
+  border-radius: var(--r-l);
+  display: grid;
+  place-items: center;
+  color: var(--on-tone);
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    opacity 0.2s;
+}
+.ed-play svg,
+.ed-stop svg {
+  width: 40px;
+  height: 40px;
+}
+.ed-play {
+  background: var(--go);
+  box-shadow: 0 var(--edge) 0 var(--go-edge);
+}
+.ed-stop {
+  background: var(--stop);
+  box-shadow: 0 var(--edge) 0 var(--stop-edge);
+}
+.ed-play:active,
+.ed-stop:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--card-edge);
+}
+.ed-stop:disabled {
+  opacity: 0.45;
+}
+.ed-play.on {
+  box-shadow:
+    0 var(--edge) 0 var(--go-edge),
+    0 0 0 4px var(--look);
+}
+
+/* --- on the canvas ------------------------------------------------------- */
+.ed-zoom {
+  position: absolute;
+  right: calc(var(--side) + 16px);
+  bottom: calc(var(--low) + 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+.ed-zoom button {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: var(--canvas-btn);
+  border: 2px solid var(--canvas-line);
+  color: var(--on-canvas);
+}
+.ed-zoom button:focus-visible {
+  outline-color: var(--look);
+}
+.ed-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  max-width: 80%;
+  text-align: center;
+  color: var(--on-canvas-soft);
+  font-size: 19px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.ed-empty svg {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+/* A running block's control: a slider, a pedal or one big button. */
+.ed-control {
+  position: absolute;
+  left: calc(var(--left) + 16px);
+  right: calc(var(--side) + 16px + 56px + 12px);
+  bottom: calc(var(--low) + 16px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 10px 16px 12px 20px;
+  border-radius: var(--r-l);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--card-edge);
+  z-index: 12;
+}
+.ed-control.single {
+  justify-content: center;
+}
+.ed-control-action,
+.ed-control-hold.rb-btn {
+  flex: none;
+  width: 88px;
+  height: 68px;
+  padding: 0;
+  border-radius: var(--r-m);
+  display: grid;
+  place-items: center;
+  background: var(--cat-model);
+  color: var(--on-tone);
+  box-shadow: 0 var(--edge) 0 var(--cat-model-edge);
+}
+.ed-control-hold svg {
+  width: 36px;
+  height: 36px;
+}
+.ed-control-action:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--cat-model-edge);
+}
+/* The countdown of a game or race. */
+.ed-counter {
+  position: absolute;
+  left: calc((var(--left) + 100% - var(--side)) / 2);
+  top: calc(var(--top) + 16px);
+  transform: translateX(-50%);
+  z-index: 6;
+  min-width: 110px;
+  padding: 10px 20px;
+  border-radius: var(--r-l);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--card-edge);
+  text-align: center;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+/* Over everything, at the bottom of the canvas: clear of its first blocks and of Stop. */
+.ed-note {
+  position: absolute;
+  z-index: 70;
+  left: calc((var(--left) + 100% - var(--side)) / 2);
+  bottom: calc(var(--low) + 16px);
+  translate: -50% 0;
+  width: max-content;
+  max-width: calc(100% - var(--left) - var(--side) - 180px);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 14px 20px;
+  border: 3px solid var(--look-edge);
+  font-size: var(--fs-m);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ed-note > svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+/* --- tray ---------------------------------------------------------------- */
+.ed-tray {
+  position: absolute;
+  left: var(--left);
+  right: var(--side);
+  bottom: 8px;
+  height: var(--tray-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+  padding: 0 0 0 16px;
+  border-radius: var(--r-l);
+  background: var(--card);
+  box-shadow: 0 calc(var(--edge) + 1px) 0 var(--card-edge);
+  z-index: 12;
+}
+.tray-tabs {
+  display: flex;
+  gap: 6px;
+  flex: none;
+  padding-right: 10px;
+  border-right: 3px solid var(--mat);
+}
+.tray-tab {
+  width: 56px;
+  min-width: 48px;
+  height: 56px;
+  padding: 0;
+  border-radius: var(--r-m);
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: transparent;
+  color: var(--text-soft);
+}
+.tray-tab::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 16px;
+  height: 4px;
+  margin-left: -8px;
+  border-radius: 2px;
+  background: var(--cat);
+}
+.tray-tab[aria-selected='true'] {
+  background: var(--cat);
+  color: var(--blk-ink);
+}
+.tray-tab[aria-selected='true']::after {
+  background: var(--blk-ink);
+}
+.tray-items {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px 0 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+}
+.tray-item {
+  flex: none;
+}
+.tray-block {
+  position: relative;
+  width: calc(var(--w) * var(--tray-scale) + 8px);
+  height: calc(84px * var(--tray-scale));
+  cursor: grab;
+  touch-action: none;
+  border-radius: 16px;
+  outline: none;
+}
+.tray-block:focus-visible {
+  box-shadow: 0 0 0 3px var(--text);
+}
+.tray-block > .blk {
+  transform: scale(var(--tray-scale));
+  transform-origin: 0 0;
+  transition: none;
+  animation: none !important;
+}
+.tray-block:active > .blk {
+  filter: brightness(1.12);
+}
+/* A limited block: how many are left, in a small round badge (the number is the cue, not colour). */
+.tray-left {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--card);
+  border: 2px solid var(--card);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+/* Every one placed: grey and not draggable until one is deleted. */
+.tray-block.spent {
+  cursor: not-allowed;
+  /* Not draggable, so a swipe that starts on it scrolls the tray natively. */
+  touch-action: pan-x;
+}
+.tray-block.spent > .blk {
+  filter: grayscale(1) brightness(0.7);
+  opacity: 0.55;
+}
+.tray-block.spent .tray-left {
+  background: var(--mat);
+  color: var(--text-soft);
+}
+.tray-trash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 3px dashed var(--stop);
+  border-radius: var(--r-l);
+  background: color-mix(in srgb, var(--stop) 14%, var(--card));
+  color: var(--stop-edge);
+  font-weight: 700;
+  font-size: var(--fs-m);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+}
+.tray-trash svg {
+  width: 38px;
+  height: 38px;
+  transition: transform 0.15s;
+}
+.ed-tray.trash .tray-trash {
+  opacity: 1;
+}
+.ed-tray.trash > :not(.tray-trash) {
+  opacity: 0.2;
+}
+.ed-tray.hot .tray-trash {
+  border-style: solid;
+  background: color-mix(in srgb, var(--stop) 30%, var(--card));
+  color: var(--text);
+}
+.ed-tray.hot .tray-trash svg {
+  transform: scale(1.25) rotate(-8deg);
+}
+
+/* --- what opens over the canvas and the tray. Stop is above it. ------------ */
+.ed-pops {
+  position: absolute;
+  inset: var(--top) var(--side) 8px var(--left);
+  z-index: 40;
+  pointer-events: none;
+}
+.ed-pops > * {
+  pointer-events: auto;
+}
+.pop-backdrop {
+  position: absolute;
+  inset: 0;
+}
+.pop,
+.prog-menu,
+.ed-lost {
+  touch-action: pan-y;
+  animation: pop-in 0.16s ease-out;
+}
+.pop,
+.prog-menu,
+.ed-lost {
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+}
+
+/* --- block settings ------------------------------------------------------ */
+.pop {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: calc(100% - 24px);
+  padding: 20px;
+}
+.pop-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pop-icon {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--cat);
+  color: var(--blk-ink);
+}
+.pop-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding-bottom: 0.15em; /* room for the tails of letters */
+  font-size: var(--fs-l);
+  line-height: 1.15;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.pop-head h2.is-long {
+  font-size: var(--fs-m);
+  -webkit-line-clamp: 3;
+}
+.pop-head .icon-only {
+  width: 56px;
+  height: 56px;
+}
+.pop-head .pop-done {
+  width: 72px;
+}
+/* The room around it keeps rings and edges from being cut off where it scrolls. */
+.pop-body {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: -8px -10px -10px;
+  padding: 8px 10px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.pop-body > * {
+  flex: none;
+}
+.pop-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+}
+.pop-word {
+  flex: none;
+  width: 60px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  color: var(--text-soft);
+  font-size: var(--fs-s);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.pop-word svg {
+  width: 28px;
+  height: 28px;
+}
+.pop-chip {
+  flex: none;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 4px;
+  border-radius: var(--r-m);
+  display: grid;
+  place-items: center;
+  background: var(--mat);
+  color: var(--text);
+  font-size: var(--fs-m);
+}
+.pop-chip svg {
+  width: 28px;
+  height: 28px;
+}
+.pop-chip[aria-checked='true'] {
+  background: var(--cat);
+  color: var(--blk-ink);
+}
+.pop-chip[aria-checked='true'],
+.pop .rb-color[aria-checked='true'] {
+  outline: 4px solid var(--text);
+  outline-offset: 3px;
+}
+/* A ring inside the outline: what is picked and what has the focus look different. */
+.pop :is(.pop-chip, .rb-color):focus-visible {
+  outline: 4px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--look);
+}
+.pop-chips {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+.pop-chips .pop-chip {
+  flex: 1;
+  min-width: 48px;
+  max-width: 64px;
+}
+/* Six of a full size do not fit beside their word: two rows of three. */
+@media (min-height: 501px) {
+  .pop-chips:has(> :nth-child(6)) {
+    display: grid;
+    grid-template-columns: repeat(3, 64px);
+  }
+}
+.pop-ways {
+  flex: 1;
+  display: flex;
+  gap: 14px;
+}
+.pop-ways .pop-chip {
+  flex: 1;
+  min-height: 64px;
+  box-shadow: 0 var(--edge) 0 var(--card-edge);
+}
+.pop-ways .pop-chip[aria-checked='true'] {
+  box-shadow: none;
+}
+.pop-side {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px 10px;
+}
+.pop-side .pop-ways {
+  grid-column: 1 / -1;
+}
+.pop-side .pop-ways .pop-chip {
+  min-height: var(--tap);
+}
+.pop-end {
+  flex: none;
+  display: grid;
+}
+.pop-end svg {
+  width: 26px;
+  height: 26px;
+}
+.pop-value {
+  flex: none;
+  min-width: 2em;
+  font-size: var(--fs-m);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pop-range,
+.ed-control-slider {
+  --knob: 48px;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: var(--tap);
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  border-radius: var(--r-s);
+  background: transparent;
+  touch-action: none;
+  cursor: pointer;
+}
+.pop-range::-webkit-slider-runnable-track,
+.ed-control-slider::-webkit-slider-runnable-track {
+  height: 18px;
+  border-radius: 9px;
+  background: var(--range-back);
+}
+.pop-range::-moz-range-track,
+.ed-control-slider::-moz-range-track {
+  height: 18px;
+  border-radius: 9px;
+  background: var(--range-back);
+}
+.pop-range {
+  --range-back: linear-gradient(
+    90deg,
+    var(--cat) calc(var(--knob) / 2 + (100% - var(--knob)) * var(--part)),
+    var(--card-edge) 0
+  );
+}
+.ed-control-slider {
+  --knob: 64px;
+  --cat: var(--cat-model);
+  --range-back: var(--card-edge);
+  height: 68px;
+}
+.pop-range::-webkit-slider-thumb,
+.ed-control-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--knob);
+  height: var(--knob);
+  margin-top: calc((18px - var(--knob)) / 2);
+  border-radius: 50%;
+  background: var(--cat);
+  border: 5px solid var(--card);
+  box-shadow:
+    0 0 0 2px var(--text),
+    0 3px 6px rgb(0 0 0 / 0.3);
+}
+.pop-range::-moz-range-thumb,
+.ed-control-slider::-moz-range-thumb {
+  width: var(--knob);
+  height: var(--knob);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--cat);
+  border: 5px solid var(--card);
+  box-shadow:
+    0 0 0 2px var(--text),
+    0 3px 6px rgb(0 0 0 / 0.3);
+}
+/* The up-and-down slider: a level one turned so that its maximum is on top. */
+.pop-upright {
+  --long: 200px;
+  flex: 1;
+  height: var(--long);
+  display: grid;
+  place-items: center;
+}
+.pop-upright .pop-range {
+  width: var(--long);
+  flex: none;
+  transform: rotate(-90deg);
+}
+.pop-stepper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pop-number {
+  flex: 1;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.pop-step {
+  flex: none;
+  width: 84px;
+  height: 64px;
+  padding: 0;
+  border-radius: var(--r-m);
+  display: grid;
+  place-items: center;
+  background: var(--mat);
+  color: var(--text);
+  box-shadow: 0 var(--edge) 0 var(--card-edge);
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+}
+.pop-step svg {
+  width: 32px;
+  height: 32px;
+}
+.pop-step:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--card-edge);
+}
+.pop-step[aria-disabled] {
+  opacity: 0.45;
+}
+.pop-switch {
+  width: 96px;
+  height: 56px;
+  padding: 0;
+  border-radius: 28px;
+  position: relative;
+  background: var(--card-edge);
+  transition: background 0.15s;
+}
+.pop-switch span {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card);
+  transition: transform 0.15s;
+}
+.pop-switch[aria-checked='true'] {
+  background: var(--go);
+}
+.pop-switch[aria-checked='true'] span {
+  transform: translateX(40px);
+}
+/* A tick shows that it is on, beside the colour and the side. */
+.pop-switch[aria-checked='true'] span::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 8px;
+  width: 8px;
+  height: 17px;
+  border: solid var(--on-tone);
+  border-width: 0 4px 4px 0;
+  rotate: 42deg;
+}
+.pop-moves {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+}
+.pop-moves .icon-only {
+  width: 56px;
+  height: 56px;
+}
+.pop-moves .pop-copy {
+  margin-left: auto;
+}
+.pop-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+.pop .rb-color {
+  width: 100%;
+  min-width: 0;
+  height: 56px;
+  color: var(--on-tone);
+}
+.pop .rb-color.is-dark {
+  color: var(--card);
+}
+
+/* The dial of an angle. */
+.pop-turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+.dial {
+  flex: none;
+  width: 200px;
+  height: 200px;
+  touch-action: none;
+  cursor: grab;
+  border-radius: 50%;
+  outline: none;
+}
+.dial:focus-visible {
+  box-shadow: 0 0 0 4px var(--text);
+}
+.dial-track {
+  fill: none;
+  stroke: var(--card-edge);
+  stroke-width: 18;
+}
+.dial-tick {
+  stroke: var(--text-soft);
+  stroke-width: 2.5;
+}
+.dial-arc {
+  fill: none;
+  stroke: var(--cat);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+.dial-knob {
+  fill: var(--cat);
+  stroke: var(--text);
+  stroke-width: 4;
+}
+.dial-text,
+.dial-turns {
+  fill: var(--text);
+  font-size: 28px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+.dial-turns {
+  font-size: 18px;
+}
+.pop-angles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pop-angles .pop-chip {
+  min-width: 68px;
+}
+
+/* Sounds, recordings and lines to say. */
+.pop-sounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 12px;
+}
+.pop-sounds .pop-sound {
+  min-height: 84px;
+}
+.pop-sound svg {
+  width: 46px;
+  height: 46px;
+}
+.pop-sounds.with-names {
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+}
+.with-names .pop-sound {
+  align-content: center;
+  gap: 4px;
+  padding: 8px 4px;
+  font-size: var(--fs-s);
+  line-height: 1.15;
+}
+.pop-takes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.pop-takes:not(.is-own) {
+  padding-top: 18px;
+  border-top: 3px solid var(--mat);
+}
+.pop-stamps,
+.pop-takes .rec-meter {
+  flex: 1;
+  min-width: 0;
+}
+.pop-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.pop-takes.is-own > .pop-stamps {
+  flex-basis: 100%;
+}
+.pop-stamp {
+  width: 88px;
+  height: 80px;
+}
+.pop-stamp .stamp {
+  width: 56px;
+  height: 56px;
+}
+.pop-stamp.is-gone {
+  width: auto;
+  padding: 0 12px;
+  font-size: var(--fs-s);
+  opacity: 1;
+}
+.pop-takes .pop-record {
+  min-height: 64px;
+}
+.pop-note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-m);
+  line-height: 1.3;
+}
+.pop-note.is-problem {
+  font-weight: 700;
+  color: var(--stop-edge);
+}
+.pop-phrases {
+  display: grid;
+  gap: 12px;
+}
+.pop-phrase {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  padding: 8px 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+}
+.pop-phrase b {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--card);
+}
+.pop-phrase span {
+  justify-self: start;
+}
+
+/* --- the hub went away --------------------------------------------------- */
+.ed-over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.ed-lost {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden auto;
+}
+.ed-lost .rb-picture {
+  flex: 0 1 190px;
+  min-height: 80px;
+}
+.ed-lost .rb-pic {
+  max-width: 480px;
+}
+.ed-lost h2 {
+  margin: 0 0 4px;
+  font-size: 34px;
+  line-height: 1.15;
+}
+.ed-lost-say {
+  text-align: center;
+}
+.ed-lost p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+.ed-lost-row {
+  flex: none;
+  display: flex;
+  gap: 16px;
+  padding-bottom: 4px;
+}
+.ed-lost-row .rb-btn {
+  height: 84px;
+}
+.ed-lost-row .icon-only {
+  width: 96px;
+}
+.ed-lost-row .is-go {
+  flex: 1;
+  min-width: 0;
+  font-size: 30px;
+}
+.ed-lost-row .is-busy {
+  cursor: default;
+  opacity: 0.6;
+}
+.ed-lost-row svg {
+  width: 36px;
+  height: 36px;
+}
+.ed-lost > .ed-lost-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--card);
+}
+
+/* --- free play: program menu --------------------------------------------- */
+.code-screen {
+  position: relative;
+  height: 100%;
+}
+.ed-top .prog-btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 380px;
+  height: 64px;
+  font-size: var(--fs-l);
+}
+.prog-btn .rb-btn-label {
+  padding: 4px 0; /* room for the tails of letters */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.prog-menu {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 18px;
+}
+.prog-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.prog-head h2 {
+  margin: 0;
+}
+.prog-scroll {
+  min-height: 0;
+  margin: -6px -10px -8px;
+  padding: 6px 10px 12px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+.prog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.prog-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.prog-list li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.prog-open {
+  flex: 1;
+  min-width: 0;
+  min-height: calc(var(--tap) + 4px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  border-radius: var(--r-m);
+  background: var(--mat);
+  color: var(--text);
+  font-size: var(--fs-m);
+  text-align: left;
+}
+.current .prog-open {
+  background: var(--next-card);
+}
+.prog-open svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+}
+.prog-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.code-toast {
+  position: absolute;
+  left: 50%;
+  top: 132px;
+  transform: translateX(-50%);
+  z-index: 50;
+  max-width: calc(100% - 200px);
+  padding: 12px 18px;
+  font-size: var(--fs-m);
+  font-weight: 700;
+}
+
+/* --- phones held sideways: the buttons stand on the canvas ------------------ */
+@media (max-width: 700px), (max-height: 520px) {
+  .ed {
+    --side: 12px;
+    --gap: 10px;
+    --tray-h: 78px;
+    --tray-scale: 0.7;
+    --top: 8px;
+    /* Beside the stack of Play and Stop. */
+    --stack: calc(var(--side) + 12px + 60px + 12px);
+  }
+  .ed-top {
+    top: calc(var(--top) + 12px);
+    left: calc(var(--left) + 12px);
+    right: calc(var(--side) + 12px);
+  }
+  .ed-top .rb-btn,
+  .ed-top .prog-btn {
+    width: 60px;
+    height: 48px;
+    padding: 0;
+  }
+  .ed-top .rb-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+  .prog-btn .rb-btn-label {
+    display: none;
+  }
+  .ed-top-end {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ed-play,
+  .ed-stop {
+    width: 60px;
+    height: 56px;
+    border-radius: var(--r-m);
+  }
+  .ed-play svg,
+  .ed-stop svg {
+    width: 32px;
+    height: 32px;
+  }
+  .ed-play {
+    order: -1;
+  }
+  .ed-aside {
+    bottom: 4px;
+  }
+  .ed-zoom {
+    flex-direction: row;
+    right: var(--stack);
+    bottom: calc(var(--low) + 12px);
+  }
+  .ed-zoom button {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    border-radius: var(--r-s);
+  }
+  .ed:has(.ed-control) .ed-zoom {
+    display: none;
+  }
+  .ed-empty {
+    bottom: 68px;
+    max-width: calc(100% - 170px);
+    font-size: var(--fs-m);
+  }
+  .ed-empty svg {
+    display: none;
+  }
+  .ed-control {
+    left: calc(var(--left) + 12px);
+    right: var(--stack);
+    bottom: calc(var(--low) + 12px);
+    padding: 4px 10px 8px 12px;
+  }
+  .ed-control-slider {
+    --knob: 52px;
+    height: 56px;
+  }
+  .ed-control-action,
+  .ed-control-hold.rb-btn {
+    width: 72px;
+    height: 56px;
+  }
+  .ed-counter {
+    min-width: 80px;
+    padding: 6px 14px;
+    font-size: 34px;
+  }
+  .ed-note {
+    left: calc((var(--left) + 100% - var(--stack)) / 2);
+    bottom: calc(var(--low) + 10px);
+    max-width: calc(100% - var(--left) - var(--stack) - 16px);
+    gap: 10px;
+    padding: 6px 8px 10px 12px;
+  }
+  .ed-note .rb-btn {
+    padding: 0 14px;
+  }
+  .ed-note .icon-only {
+    padding: 0;
+  }
+
+  /* Pop-ups: at the right, over the whole height, beside Play and Stop. */
+  .ed-pops {
+    right: var(--stack);
+    bottom: 4px;
+  }
+  .pop,
+  .prog-menu {
+    top: 0;
+    right: 0;
+    left: auto;
+    max-height: 100%;
+    animation-name: panel-in;
+  }
+  .pop {
+    width: min(436px, 100%);
+    gap: 12px;
+    padding: 12px 14px;
+  }
+  .pop.is-wide {
+    width: min(560px, 100%);
+  }
+  .pop-head {
+    gap: 8px;
+  }
+  .pop-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .pop-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+  .pop-head .icon-only,
+  .pop-moves .icon-only {
+    width: 50px;
+    height: 48px;
+  }
+  .pop-head .pop-done {
+    width: 64px;
+  }
+  .pop-body {
+    gap: 12px;
+  }
+  .pop-row {
+    gap: 12px;
+    min-height: 54px;
+  }
+  .pop-word {
+    width: 54px;
+  }
+  .pop-word svg {
+    width: 24px;
+    height: 24px;
+  }
+  .pop-ways .pop-chip,
+  .pop-step {
+    min-height: 52px;
+    height: 52px;
+  }
+  .pop-upright {
+    --long: 170px;
+  }
+  .dial {
+    width: 180px;
+    height: 180px;
+  }
+  .pop-swatches {
+    gap: 9px;
+  }
+  .pop .rb-color {
+    height: 50px;
+  }
+  .pop-sounds {
+    grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+    gap: 9px;
+  }
+  .pop-sounds .pop-sound {
+    min-height: 52px;
+  }
+  .pop-sound svg {
+    width: 34px;
+    height: 34px;
+  }
+  .with-names .pop-sound {
+    min-height: 68px;
+  }
+  .pop-takes:not(.is-own) {
+    padding-top: 12px;
+  }
+  .pop-stamps {
+    gap: 10px;
+  }
+  .pop-stamp {
+    width: 62px;
+    height: 52px;
+  }
+  .pop-stamp .stamp {
+    width: 40px;
+    height: 40px;
+  }
+  .pop-takes .pop-record {
+    min-height: 56px;
+  }
+
+  .ed-over {
+    /* Beside Back, where there is room. */
+    justify-items: end;
+    padding: 8px 0;
+  }
+  .ed-lost {
+    width: min(560px, 100%);
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .ed-lost .rb-picture {
+    flex-basis: 120px;
+    min-height: 64px;
+    padding: 8px;
+  }
+  .ed-lost h2 {
+    font-size: 23px;
+  }
+  .ed-lost p {
+    font-size: var(--fs-m);
+    line-height: 1.25;
+  }
+  .ed-lost-row {
+    gap: 10px;
+  }
+  .ed-lost-row .rb-btn {
+    height: 58px;
+  }
+  .ed-lost-row .icon-only {
+    width: 64px;
+  }
+  .ed-lost-row .is-go {
+    padding: 0 12px;
+    font-size: var(--fs-l);
+  }
+  .ed-lost-row svg {
+    width: 28px;
+    height: 28px;
+  }
+  .code-toast {
+    top: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .ed:not(.flat-tray) {
+    --tray-h: 150px;
+  }
+  .ed:not(.flat-tray) .ed-tray {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 8px 0 4px;
+  }
+  .tray-tabs {
+    border-right: 0;
+    padding: 0 10px;
+    overflow-x: auto;
+  }
+  .ed:not(.flat-tray) .tray-items {
+    height: auto;
+    flex: 1;
+    padding-left: 12px;
+  }
+}
+
+/* --- motion -------------------------------------------------------------- */
+@keyframes blk-in {
+  from {
+    scale: 0.7;
+    opacity: 0;
+  }
+}
+@keyframes gap-in {
+  from {
+    opacity: 0;
+    scale: 0.6 1;
+  }
+}
+@keyframes glow {
+  from {
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px var(--cat));
+  }
+  to {
+    filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 22px var(--cat));
+    scale: 1.04;
+  }
+}
+@keyframes nudge {
+  50% {
+    transform: translateY(6px);
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(40px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ed .blk.running {
+    animation: none !important;
+    filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 16px var(--cat));
+  }
+}

@@ -1,0 +1,170 @@
+/* For grown-ups: four cards of plain text. */
+.grownups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-content: start;
+  gap: 20px;
+}
+.grownups > .rb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.grownups h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--fs-l);
+}
+.grownups h2 svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+.grownups p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: var(--fs-s);
+  line-height: 1.4;
+}
+.grownups strong {
+  color: var(--text);
+}
+.grownups p a {
+  display: inline-block;
+  padding: 18px 0;
+  margin: -18px 0;
+  color: inherit;
+  font-weight: 700;
+}
+.grownups ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-m);
+  line-height: 1.35;
+}
+.grownups li > svg:first-child {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--good);
+}
+.grownups ul:not(.grownups-books) li {
+  display: flex;
+  gap: 10px;
+}
+.grownups-version {
+  color: var(--text-soft);
+  font-size: var(--fs-s);
+}
+.grownups ul.grownups-books {
+  flex-direction: row;
+  gap: 10px;
+}
+.grownups-books li {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 2px;
+  border-radius: var(--r-s);
+  background: var(--mat);
+  font-size: var(--fs-s);
+}
+.grownups-books li > svg:first-child {
+  width: 56px;
+  height: 56px;
+  color: var(--text);
+}
+.grownups .rb-btn {
+  width: 100%;
+}
+/* A card without a neighbour takes the whole row. */
+.grownups > .rb-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.grownups .grownups-ready li {
+  align-items: center;
+  justify-content: space-between;
+}
+.grownups-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: auto;
+}
+.grownups .grownups-links .rb-btn {
+  flex: 1 0 auto;
+  width: auto;
+  padding: 0 16px;
+}
+.grownups-trouble {
+  margin-top: auto;
+  border-radius: var(--r-s);
+  background: var(--mat);
+}
+.grownups-trouble > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border-radius: inherit;
+  background: transparent;
+  font-size: var(--fs-m);
+  font-weight: 700;
+}
+.grownups-trouble > button svg {
+  width: 26px;
+  height: 26px;
+}
+.grownups-trouble > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 2px 16px 16px;
+}
+.grownups-trouble .rb-choice {
+  padding: 0;
+  gap: 10px;
+}
+.grownups-trouble .rb-choice button {
+  border: 3px solid var(--card-edge);
+}
+.grownups-trouble .rb-choice button[aria-pressed='true'] {
+  border-color: var(--text);
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .grownups {
+    gap: 14px;
+  }
+  .grownups > .rb-card {
+    gap: 10px;
+    padding: 14px 16px 18px;
+  }
+  .grownups h2 svg {
+    width: 28px;
+    height: 28px;
+  }
+  .grownups ul {
+    font-size: var(--fs-s);
+  }
+  .grownups ul.grownups-books {
+    gap: 6px;
+  }
+  .grownups-books li > svg:first-child {
+    width: 40px;
+    height: 40px;
+  }
+}

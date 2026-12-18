@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robot-bricks.pages.dev/sitemap.xml

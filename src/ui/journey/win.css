@@ -1,0 +1,303 @@
+/* What covers an activity: the win, and setting a motor by hand. The trademark line stays. */
+.jr-over {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+}
+
+/* --- setting a motor by hand ---------------------------------------------------------- */
+.jr-jog-back {
+  display: flex;
+  padding: 12px;
+  overflow: auto;
+  background: var(--shade);
+}
+.jr-jog-card {
+  margin: auto;
+  width: min(520px, 100%);
+}
+.jr-jog-card p {
+  margin: 0 0 10px;
+  font-size: var(--fs-m);
+  line-height: 1.35;
+}
+.jr-jogs {
+  display: flex;
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+.jr-jogs .jr-jog {
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  height: 120px;
+}
+.jr-jogs .jr-jog svg {
+  width: 44px;
+  height: 44px;
+}
+
+/* --- the win -------------------------------------------------------------------------------- */
+.jr-party {
+  display: flex;
+  overflow: hidden auto;
+  background: radial-gradient(var(--mat-dot) 2.5px, transparent 3px) 0 0 / 40px 40px var(--mat);
+}
+.jr-win {
+  position: relative;
+  margin: auto;
+  width: min(660px, 100% - 32px);
+  height: min(690px, 100% - 32px);
+  display: grid;
+  grid-template:
+    'card card card' minmax(0, 1fr)
+    'stay path next' 116px / 110px 110px minmax(0, 1fr);
+  gap: 34px 20px;
+  align-items: center;
+  padding-bottom: 6px;
+}
+.jr-win-card {
+  grid-area: card;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  animation: pop-in 0.2s ease-out;
+}
+.jr-win-card .rb-picture {
+  position: relative;
+  padding: 26px 22%;
+}
+.jr-win-card .rb-picture.is-still > .rb-pic {
+  animation: jr-sway 1.4s ease-in-out infinite;
+}
+.jr-win-lines {
+  position: absolute;
+  left: 4%;
+  bottom: 9%;
+  width: 92%;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.jr-win-say {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  min-height: 108px;
+  padding-top: 10px;
+}
+.jr-win-say h2 {
+  margin: 0;
+  font-size: var(--fs-xxl);
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+}
+.jr-win-say .rb-btn {
+  width: 76px;
+  height: 68px;
+}
+.jr-win > .icon-only {
+  width: 110px;
+  height: 96px;
+  border-radius: var(--r-l);
+}
+.jr-win > .icon-only svg {
+  width: 42px;
+  height: 42px;
+}
+.jr-win-stay {
+  grid-area: stay;
+}
+.jr-win-path {
+  grid-area: path;
+}
+.jr-win > .jr-win-next {
+  grid-area: next;
+  height: 100%;
+  min-width: 0;
+  gap: 16px;
+  border-radius: var(--r-l);
+  font-size: 40px;
+}
+/* Nothing comes next: the way back to the path is the big one. */
+.jr-win-stay + .jr-win-next {
+  grid-column: 2 / -1;
+  font-size: var(--fs-xl);
+}
+.jr-win-next > svg {
+  width: 42px;
+  height: 42px;
+}
+.jr-win-tile {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-m);
+  background: var(--card);
+}
+.jr-win-tile svg {
+  width: 54px;
+  height: 54px;
+}
+.rb-btn.jr-win-stop {
+  position: absolute;
+  top: 20px;
+  right: 144px;
+  z-index: 1;
+  width: 100px;
+  height: 80px;
+  border-radius: var(--r-l);
+}
+.rb-btn.jr-win-stop svg {
+  width: 40px;
+  height: 40px;
+}
+
+.jr-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.jr-confetti span {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 20px;
+  border-radius: 4px;
+  animation: jr-fall linear infinite;
+}
+.jr-confetti .c1 {
+  height: 14px;
+}
+.jr-confetti .c2 {
+  width: 12px;
+  height: 24px;
+}
+.jr-confetti .h0 {
+  background: var(--look);
+}
+.jr-confetti .h1 {
+  background: var(--motor);
+}
+.jr-confetti .h2 {
+  background: var(--cat-control);
+}
+.jr-confetti .h3 {
+  background: var(--go);
+}
+.jr-confetti .h4 {
+  background: var(--cat-sound);
+}
+@keyframes jr-fall {
+  to {
+    transform: translate(var(--drift, 0), 110vh) rotate(540deg);
+  }
+}
+@keyframes jr-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+/* --- phones held sideways: the card at the left, the buttons beside it ------------------------ */
+@media (max-height: 520px) {
+  .jr-jog-card {
+    padding: 14px 18px 18px;
+  }
+  .jr-jogs {
+    margin: 10px 0 16px;
+  }
+  .jr-jogs .jr-jog {
+    height: 84px;
+  }
+  .jr-win {
+    width: calc(100% - 24px);
+    height: calc(100% - 20px);
+    grid-template:
+      'card next next' minmax(0, 1fr)
+      'card stay path' 72px / minmax(0, 3.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 14px;
+  }
+  .jr-win-card {
+    padding: 12px 12px 8px;
+  }
+  .jr-win-card .rb-picture {
+    padding: 14px 22%;
+  }
+  .jr-win-say {
+    gap: 12px;
+    min-height: 74px;
+    padding-top: 6px;
+  }
+  .jr-win-say h2 {
+    font-size: 30px;
+  }
+  .jr-win-say .rb-btn {
+    width: 56px;
+    height: 48px;
+  }
+  .jr-win > .icon-only {
+    width: 100%;
+    height: 68px;
+  }
+  .jr-win > .icon-only svg {
+    width: 34px;
+    height: 34px;
+  }
+  .jr-win > .jr-win-next {
+    /* Under the place of Stop. */
+    align-self: end;
+    height: min(150px, calc(100% - 76px));
+    gap: 12px;
+    padding: 0 12px;
+    font-size: 30px;
+  }
+  .jr-win-stay + .jr-win-next {
+    grid-column: 2 / -1;
+  }
+  .jr-win-stay:has(+ .jr-win-next) {
+    grid-column: 2 / -1;
+  }
+  .jr-win-tile {
+    width: 60px;
+    height: 60px;
+  }
+  .jr-win-tile svg {
+    width: 44px;
+    height: 44px;
+  }
+  .jr-win-next > svg {
+    width: 34px;
+    height: 34px;
+  }
+  .rb-btn.jr-win-stop {
+    top: 12px;
+    right: 24px;
+    width: 84px;
+    height: 60px;
+  }
+  .rb-btn.jr-win-stop svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-confetti {
+    display: none;
+  }
+}
