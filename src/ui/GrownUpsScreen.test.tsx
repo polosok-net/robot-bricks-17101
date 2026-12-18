@@ -2,7 +2,7 @@ import { render } from 'preact'
 import { act } from 'preact/test-utils'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { MODEL_PACKS } from '../journey/packs'
-import { CODE_IS_PUBLIC, COFFEE_URL } from '../site'
+import { CODE_IS_PUBLIC, CODE_URL, COFFEE_URL } from '../site'
 import { activeWriteMode, preferredWriteMode } from '../state'
 import { GrownUpsScreen } from './GrownUpsScreen'
 import { makeLinks, type Links } from './links'
@@ -122,9 +122,11 @@ describe('Like Robot Bricks?', () => {
     ])
   const NEW = ['_blank', 'noreferrer noopener']
 
-  it('is off in this version, and then not there at all', () => {
-    expect([CODE_IS_PUBLIC, COFFEE_URL, __LINKS__]).toEqual([false, null, null])
-    expect(text()).not.toMatch(/github|coffee|like robot bricks/i)
+  it('shows only what site.ts turns on', () => {
+    expect(__LINKS__?.star?.href ?? null).toBe(CODE_IS_PUBLIC ? CODE_URL : null)
+    expect(__LINKS__?.coffee?.href ?? null).toBe(COFFEE_URL)
+    if (!CODE_IS_PUBLIC) expect(text()).not.toMatch(/github|like robot bricks/i)
+    if (!COFFEE_URL) expect(text()).not.toMatch(/coffee/i)
   })
 
   it('has the star, the number and the way to report a bug', () => {

@@ -9,7 +9,7 @@ export const SITE_URL = 'https://robot-bricks.pages.dev'
  * It adds the links, the star button and the section about the code to the start page, and the
  * star button to For grown-ups. The build then asks GitHub for the number of stars.
  */
-export const CODE_IS_PUBLIC: boolean = false
+export const CODE_IS_PUBLIC: boolean = true
 export const CODE_URL = 'https://github.com/polosok-net/robot-bricks-17101'
 
 /**

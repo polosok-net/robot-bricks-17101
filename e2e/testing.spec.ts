@@ -2,6 +2,7 @@
 // way leads there. Factory is ready and never asks.
 import { expect, type Page } from '@playwright/test'
 import { expectConnected, tagsOnPictures } from './nav'
+import { CODE_IS_PUBLIC, COFFEE_URL } from '../src/site'
 import { test } from './test'
 
 // No model was opened for good here.
@@ -123,7 +124,8 @@ for (const [name, use] of Object.entries(SIZES))
       const rows = page.locator('.grownups-ready li')
       await rows.last().scrollIntoViewIfNeeded()
       await expect(rows).toHaveText(['FactoryReady', 'Cat, Guitar, Rover and RobotTesting'])
-      await expect(page.getByText(/github|coffee|like robot bricks/i)).toHaveCount(0)
+      if (!CODE_IS_PUBLIC) await expect(page.getByText(/github|like robot bricks/i)).toHaveCount(0)
+      if (!COFFEE_URL) await expect(page.getByText(/coffee/i)).toHaveCount(0)
     })
   })
 
